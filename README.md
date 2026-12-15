@@ -1,10 +1,13 @@
-# Spotify-Data-Analysis-using-SQL
+# Spotify · Track performance with SQL
+
+This walkthrough covers normalization, track rankings and query plans. Keep streams and video views separate when ranking songs. Reproduce the examples in your own database using the schema in the notes.
+
+[Portfolio](https://khurraminsights.github.io/Portfolio-/) · [Project index](https://github.com/khurraminsights/Portfolio-)
 
 ![spotify_logo](https://github.com/user-attachments/assets/eaf081e0-62bd-4ba2-8b7c-a04c53052e16)
 
 
-
-# Overvew
+## Overview
 
 This project focuses on analyzing a Spotify dataset containing various attributes related to tracks, albums, and artists using SQL. The process involves normalizing a denormalized dataset, executing SQL queries of varying complexity (ranging from simple to advanced), and optimizing query performance. 
 
@@ -20,9 +23,9 @@ The primary objective of this SQL project is to analyze a Spotify dataset by lev
 Key tasks include analyzing track attributes such as danceability, energy, and tempo, identifying popular tracks, albums, and artists based on views, streams, likes, and comments, and performing attribute-specific analyses to gain deeper insights. Additionally, the project aims to enhance query performance and efficiency while exploring advanced SQL skills to extract actionable insights from the dataset.
 
 
-# Project Steps
+## Project Steps
 
-# 1. Data Exploration
+## 1. Data Exploration
 Before diving into SQL, it’s important to understand the dataset thoroughly. The dataset contains attributes such as:
 
 - **Artist:** The performer of the track.
@@ -35,7 +38,7 @@ Before diving into SQL, it’s important to understand the dataset thoroughly. T
 
 Various metrics such as danceability, energy, loudness, tempo, and more.
 
-# 4. Querying the Data
+## 4. Querying the Data
    
 After the data is inserted, various SQL queries can be written to explore and analyze the data. Queries are categorized into easy, medium, and advanced levels to help progressively develop SQL proficiency.
 
@@ -48,7 +51,7 @@ After the data is inserted, various SQL queries can be written to explore and an
 - **Advanced Queries**
   - Nested subqueries, window functions, CTEs, and performance optimization.
 
-# 5. Query Optimization
+## 5. Query Optimization
    
 In advanced stages, the focus shifts to improving query performance. Some optimization strategies include:
 
@@ -57,7 +60,7 @@ In advanced stages, the focus shifts to improving query performance. Some optimi
 - **Query Execution Plan:**  Using EXPLAIN ANALYZE to review and refine query performance.
 
 
-# Business Problems and Solutions
+## Business Problems and Solutions
 
 1. Retrieve the names of all tracks that have more than 1 billion streams
    
@@ -111,7 +114,7 @@ In advanced stages, the focus shifts to improving query performance. Some optimi
 
 ![13](https://github.com/user-attachments/assets/a257b69e-d12f-4d6f-b694-251ff7e521a8)
 
-# Findings and Conclusion
+## Findings and Conclusion
 
 Findings:
 
@@ -146,7 +149,7 @@ Liveness and Streaming Platforms:
 
     Tracks with above-average liveness scores were identified, and those streamed more on Spotify than YouTube highlighted platform-specific preferences.
 
-# Conclusion:
+## Conclusion:
 
 This project demonstrated the power of SQL in analyzing and extracting insights from large datasets. By performing a range of queries, from simple aggregations to advanced window functions, we were able to uncover meaningful trends in track popularity, artist performance, and track characteristics. 
 
@@ -154,8 +157,6 @@ The normalization of the dataset significantly improved the efficiency of queryi
 
 This project also provided hands-on experience in advanced SQL techniques, solidifying the understanding of query optimization and complex data analysis.
 
-# This Project is designed and made by Khurram Naveed using SQL
+## This Project is designed and made by Khurram Naveed using SQL
 
 This project is part of my portfolio, showcasing the SQL skills essential for data analyst roles. If you have any questions, feedback, or would like to collaborate, feel free to get in touch
-
-
