@@ -1,162 +1,126 @@
-# Spotify · Track performance with SQL
+# Spotify Track Analytics | SQL portfolio walkthrough
 
-This walkthrough covers normalization, track rankings and query plans. Keep streams and video views separate when ranking songs. Reproduce the examples in your own database using the schema in the notes.
+**Independent SQL learning project · Track performance · Artist and album segmentation · Window functions**
 
-[Portfolio](https://khurraminsights.github.io/Portfolio-/) · [Project index](https://github.com/khurraminsights/Portfolio-)
+![Spotify project illustration](https://github.com/user-attachments/assets/eaf081e0-62bd-4ba2-8b7c-a04c53052e16)
 
-![spotify_logo](https://github.com/user-attachments/assets/eaf081e0-62bd-4ba2-8b7c-a04c53052e16)
+## Business objective
 
+Explore how track attributes and reported engagement metrics can be analyzed using relational queries. Questions span artists, albums, track characteristics (energy, danceability and liveness) and different streaming/video platform metrics.
 
-## Overview
+## Data and model
 
-This project focuses on analyzing a Spotify dataset containing various attributes related to tracks, albums, and artists using SQL. The process involves normalizing a denormalized dataset, executing SQL queries of varying complexity (ranging from simple to advanced), and optimizing query performance. 
+![Schema illustration](https://github.com/user-attachments/assets/b9751837-4948-423e-923a-af130c41646f)
 
-The main objectives of the project are to enhance advanced SQL skills and extract meaningful insights from the dataset.L. 
+The walkthrough describes artist, track, album and audio attributes alongside views, streams, likes and comments. No raw dataset, runnable SQL file or database export is included; the following screenshots are the supplied evidence of practice work. They do not establish current Spotify platform totals.
 
+## Query walkthrough
 
-![schema](https://github.com/user-attachments/assets/b9751837-4948-423e-923a-af130c41646f)
+<details>
+<summary>1. Tracks with over one billion streams</summary>
 
-## Objectives
+![SQL example 1](https://github.com/user-attachments/assets/5a2f1978-c73a-4307-a69b-f03e22e6921b)
 
-The primary objective of this SQL project is to analyze a Spotify dataset by leveraging advanced SQL techniques to derive meaningful insights. The project involves normalizing a denormalized dataset to ensure data integrity and optimize performance. It focuses on executing SQL queries of varying complexity, ranging from simple aggregations to advanced queries, such as using window functions, subqueries, and Common Table Expressions (CTEs). 
+</details>
 
-Key tasks include analyzing track attributes such as danceability, energy, and tempo, identifying popular tracks, albums, and artists based on views, streams, likes, and comments, and performing attribute-specific analyses to gain deeper insights. Additionally, the project aims to enhance query performance and efficiency while exploring advanced SQL skills to extract actionable insights from the dataset.
+<details>
+<summary>2. Albums and their artists</summary>
 
+![SQL example 2](https://github.com/user-attachments/assets/91393ba3-e481-4418-ad62-22d2aee0ed9b)
 
-## Project Steps
+</details>
 
-## 1. Data Exploration
-Before diving into SQL, it’s important to understand the dataset thoroughly. The dataset contains attributes such as:
+<details>
+<summary>3. Comments for licensed tracks</summary>
 
-- **Artist:** The performer of the track.
+![SQL example 3](https://github.com/user-attachments/assets/3524a999-59e4-4a3f-a357-79ac6afc1415)
 
-- **Track:** The name of the song.
+</details>
 
-- **Album:** The album to which the track belongs.
+<details>
+<summary>4. Tracks released as singles</summary>
 
-- **Album_type:** The type of album (e.g., single or album).
+![SQL example 4](https://github.com/user-attachments/assets/09d82115-82c9-4f09-b5b9-fb18d58c0ca1)
 
-Various metrics such as danceability, energy, loudness, tempo, and more.
+</details>
 
-## 4. Querying the Data
-   
-After the data is inserted, various SQL queries can be written to explore and analyze the data. Queries are categorized into easy, medium, and advanced levels to help progressively develop SQL proficiency.
+<details>
+<summary>5. Track count by artist</summary>
 
-- **Easy Queries**
-  - Simple data retrieval, filtering, and basic aggregations.
+![SQL example 5](https://github.com/user-attachments/assets/87ab84d4-7824-4961-a3f3-844a641b4f15)
 
-- **Medium Queries**
-  - More complex queries involving grouping, aggregation functions, and joins.
+</details>
 
-- **Advanced Queries**
-  - Nested subqueries, window functions, CTEs, and performance optimization.
+<details>
+<summary>6. Average danceability by album</summary>
 
-## 5. Query Optimization
-   
-In advanced stages, the focus shifts to improving query performance. Some optimization strategies include:
+![SQL example 6](https://github.com/user-attachments/assets/10352e75-f9bc-46b5-aa2c-25e406c29b9f)
 
-- **Indexing:** Adding indexes on frequently queried columns.
+</details>
 
-- **Query Execution Plan:**  Using EXPLAIN ANALYZE to review and refine query performance.
+<details>
+<summary>7. Five tracks with highest energy</summary>
 
+![SQL example 7](https://github.com/user-attachments/assets/5d3108e3-8ffe-495d-8c0d-7927f0649f25)
 
-## Business Problems and Solutions
+</details>
 
-1. Retrieve the names of all tracks that have more than 1 billion streams
-   
-![1](https://github.com/user-attachments/assets/5a2f1978-c73a-4307-a69b-f03e22e6921b)
+<details>
+<summary>8. Official-video views and likes</summary>
 
-2. List all albums along with their respective artists
+![SQL example 8](https://github.com/user-attachments/assets/a07b3fe6-f44b-4fd4-bf05-4e6bd9649640)
 
-![2](https://github.com/user-attachments/assets/91393ba3-e481-4418-ad62-22d2aee0ed9b)
+</details>
 
-3. Get the total number of comments for tracks where licensed = 1 .
+<details>
+<summary>9. Aggregate views by album</summary>
 
-![3](https://github.com/user-attachments/assets/3524a999-59e4-4a3f-a357-79ac6afc1415)
+![SQL example 9](https://github.com/user-attachments/assets/b92743ee-715d-4429-b75b-1122f0058519)
 
-4.  Find all tracks that belong to the album type single
+</details>
 
-![4](https://github.com/user-attachments/assets/09d82115-82c9-4f09-b5b9-fb18d58c0ca1)
+<details>
+<summary>10. Compare Spotify and YouTube streams</summary>
 
-5. Count the total number of tracks by each artist.
+![SQL example 10](https://github.com/user-attachments/assets/afdfeb8e-af8e-431c-9c35-1bad29c99cb7)
 
-![5](https://github.com/user-attachments/assets/87ab84d4-7824-4961-a3f3-844a641b4f15)
+</details>
 
-6. Calculate the average danceability of tracks in each album
+<details>
+<summary>11. Top three tracks by views per artist</summary>
 
-![6](https://github.com/user-attachments/assets/10352e75-f9bc-46b5-aa2c-25e406c29b9f)
+![SQL example 11](https://github.com/user-attachments/assets/7bd8485f-1c20-44c9-906f-35cdb5f40249)
 
-7. Find the top 5 tracks with the highest energy values
-   
-![7](https://github.com/user-attachments/assets/5d3108e3-8ffe-495d-8c0d-7927f0649f25)
+</details>
 
-8. List all tracks along with their views and likes where official_video = 1
+<details>
+<summary>12. Tracks with above-average liveness</summary>
 
-![8](https://github.com/user-attachments/assets/a07b3fe6-f44b-4fd4-bf05-4e6bd9649640)
+![SQL example 12](https://github.com/user-attachments/assets/3a073cd7-2c15-40d2-8217-77adb3fed740)
 
-9. For each album, calculate the total views of all associated tracks.
+</details>
 
-![9](https://github.com/user-attachments/assets/b92743ee-715d-4429-b75b-1122f0058519)
+<details>
+<summary>13. Energy range by album</summary>
 
-10. Retrieve the track names that have been streamed on Spotify more than YouTube.
+![SQL example 13](https://github.com/user-attachments/assets/a257b69e-d12f-4d6f-b694-251ff7e521a8)
 
-![10](https://github.com/user-attachments/assets/afdfeb8e-af8e-431c-9c35-1bad29c99cb7)
+</details>
 
-11. Find the top 3 most-viewed tracks for each artist using window functions.
+## Analytical approach
 
-![11](https://github.com/user-attachments/assets/7bd8485f-1c20-44c9-906f-35cdb5f40249)
+- Use filtering and grouping to compare track and album metrics.
+- Rank tracks within artist partitions using window functions; define how ties are handled.
+- Compare audio attributes using correctly scoped averages and ranges.
+- Review entity grain before summing track-level metrics; avoid repeating a track through album/artist joins.
+- Treat indexing and execution-plan comparison as performance-review methods, not proof of a measured speedup.
 
-12. Write a query to find tracks where the liveness score is above the average.
+## Reproduction and quality checks
 
-![12](https://github.com/user-attachments/assets/3a073cd7-2c15-40d2-8217-77adb3fed740)
+A reproducible implementation needs the source CSV, schema DDL, query text and SQL engine/version. Confirm whether a row represents a track, track-platform pair, or another grain; reconcile duplicate keys, missing metrics and multi-artist relationships. Keep Spotify streams distinct from YouTube views and do not infer listener preferences, correlation or causal effects without comparable observations. There is no measured query-performance benchmark in this repository.
 
-13. Use a WITH clause to calculate the difference between the highest and lowest energy values for tracks in each album.
+**Skills illustrated:** filtering, grouping, rankings, CTEs/window functions, data-model reasoning and metric interpretation.
 
-![13](https://github.com/user-attachments/assets/a257b69e-d12f-4d6f-b694-251ff7e521a8)
-
-## Findings and Conclusion
-
-Findings:
-
-1. Most Popular Tracks and Artists:
-
-     The tracks with the highest views and streams were identified, revealing the most popular songs on Spotify. Artists with the most tracks and highest overall engagement (views, 
-     likes, and comments) were also highlighted.
-   
-     
-2. Track and Album Characteristics:
-
-     Tracks with specific characteristics, such as high danceability, energy, or liveness, were analyzed. Albums classified as "single" were found to represent a significant portion of 
-     the dataset.
-
-3. Engagement Metrics:
-
-    Tracks with official videos showed a clear correlation with higher engagement, as evidenced by increased views and likes.
-
-Advanced Insights Using Window Functions:
-
-    Window functions provided rankings for the top 3 most-viewed tracks for each artist, giving deeper insights into artist-specific performance.
-
-Statistical Analysis:
-
-   The average danceability of tracks across different albums and the variation in energy levels were calculated, offering insights into musical trends and styles.
-
-Normalization Benefits:
-
-    Normalizing the dataset improved query efficiency and reduced data redundancy, enhancing the overall quality of analysis.
-
-Liveness and Streaming Platforms:
-
-    Tracks with above-average liveness scores were identified, and those streamed more on Spotify than YouTube highlighted platform-specific preferences.
-
-## Conclusion:
-
-This project demonstrated the power of SQL in analyzing and extracting insights from large datasets. By performing a range of queries, from simple aggregations to advanced window functions, we were able to uncover meaningful trends in track popularity, artist performance, and track characteristics. 
-
-The normalization of the dataset significantly improved the efficiency of querying and ensured data accuracy. The insights derived from this analysis can be leveraged to understand listener preferences, optimize content strategies, and enhance user engagement on music streaming platforms. 
-
-This project also provided hands-on experience in advanced SQL techniques, solidifying the understanding of query optimization and complex data analysis.
-
-## This Project is designed and made by Khurram Naveed using SQL
-
-This project is part of my portfolio, showcasing the SQL skills essential for data analyst roles. If you have any questions, feedback, or would like to collaborate, feel free to get in touch
+---
+**Khurram Naveed** | Data analytics portfolio  
+[Portfolio](https://khurraminsights.github.io/Portfolio-/) · [GitHub](https://github.com/khurraminsights) · [LinkedIn](https://www.linkedin.com/in/khurram-naveed-0083851aa/)
